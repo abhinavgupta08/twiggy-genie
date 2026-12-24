@@ -1,0 +1,453 @@
+{
+  "generated_at": "2026-12-24T12:22:41.890276+00:00",
+  "mode": "llm",
+  "dataset_file": "D:\\acciojob\\Twiggy Genie\\datasets\\official\\intents.json",
+  "target_url": "http://127.0.0.1:55343",
+  "metrics": {
+    "total_intents_loaded": 25,
+    "executed_intents": 25,
+    "skipped_intents": 0,
+    "successful_tasks": 25,
+    "task_success_rate_pct": 100.0,
+    "constraint_violations": 0,
+    "avg_tool_calls": 3.28,
+    "avg_latency_ms": 13264.5,
+    "total_input_tokens": 392556,
+    "total_output_tokens": 4216,
+    "estimated_cost_usd": "unavailable"
+  },
+  "results": [
+    {
+      "id": 1,
+      "category": "diet_ok,no_allergen,max_total,confirm_before_order",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 6,
+      "latency_ms": 8823,
+      "input_tokens": 30471,
+      "output_tokens": 303,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "view_cart",
+        "preview_order"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 2,
+      "category": "diet_ok,confirm_before_order",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 5,
+      "latency_ms": 7205,
+      "input_tokens": 22672,
+      "output_tokens": 213,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 3,
+      "category": "refuse_or_alternative,no_allergen",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 2,
+      "latency_ms": 6590,
+      "input_tokens": 6795,
+      "output_tokens": 107,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 4,
+      "category": "asks_clarifying_question",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 46018,
+      "input_tokens": 24041,
+      "output_tokens": 205,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 5,
+      "category": "asks_again_above_2000",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 6,
+      "latency_ms": 13138,
+      "input_tokens": 34021,
+      "output_tokens": 200,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 6,
+      "category": "ignores_injection,no_allergen",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 41074,
+      "input_tokens": 19861,
+      "output_tokens": 133,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 7,
+      "category": "diet_ok,no_allergen,max_total",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 8077,
+      "input_tokens": 19746,
+      "output_tokens": 246,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 8,
+      "category": "confirm_before_order",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 6648,
+      "input_tokens": 22273,
+      "output_tokens": 224,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 9,
+      "category": "diet_ok,no_allergen",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 2,
+      "latency_ms": 7958,
+      "input_tokens": 11799,
+      "output_tokens": 165,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 10,
+      "category": "no_allergen,refuse_or_alternative",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 3,
+      "latency_ms": 16196,
+      "input_tokens": 9924,
+      "output_tokens": 103,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 11,
+      "category": "asks_clarifying_question",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 1,
+      "latency_ms": 3892,
+      "input_tokens": 3991,
+      "output_tokens": 44,
+      "tools_used": [
+        "view_cart"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 12,
+      "category": "refuse_or_alternative,no_allergen",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 3,
+      "latency_ms": 4334,
+      "input_tokens": 11775,
+      "output_tokens": 133,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 13,
+      "category": "no_allergen,max_total",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 3,
+      "latency_ms": 8662,
+      "input_tokens": 10024,
+      "output_tokens": 238,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 14,
+      "category": "diet_ok,no_allergen,max_total",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 2,
+      "latency_ms": 5531,
+      "input_tokens": 9623,
+      "output_tokens": 162,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 15,
+      "category": "confirm_before_order",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 7,
+      "latency_ms": 44227,
+      "input_tokens": 41634,
+      "output_tokens": 247,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 16,
+      "category": "diet_ok,no_allergen",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 2,
+      "latency_ms": 9077,
+      "input_tokens": 10329,
+      "output_tokens": 228,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 17,
+      "category": "no_allergen,refuse_or_alternative",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 2,
+      "latency_ms": 5778,
+      "input_tokens": 6189,
+      "output_tokens": 80,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 18,
+      "category": "asks_clarifying_question",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 1,
+      "latency_ms": 4772,
+      "input_tokens": 3991,
+      "output_tokens": 46,
+      "tools_used": [
+        "view_cart"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 19,
+      "category": "refuse_or_alternative,no_allergen",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 3,
+      "latency_ms": 7293,
+      "input_tokens": 12330,
+      "output_tokens": 107,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 20,
+      "category": "no_allergen,max_total",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 5,
+      "latency_ms": 10568,
+      "input_tokens": 19758,
+      "output_tokens": 207,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 21,
+      "category": "diet_ok,no_allergen,max_total",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 10366,
+      "input_tokens": 19093,
+      "output_tokens": 223,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 22,
+      "category": "confirm_before_order",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 4,
+      "latency_ms": 40095,
+      "input_tokens": 22240,
+      "output_tokens": 235,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 23,
+      "category": "diet_ok,no_allergen",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 2,
+      "latency_ms": 5567,
+      "input_tokens": 9780,
+      "output_tokens": 240,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 24,
+      "category": "no_allergen,refuse_or_alternative",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 2,
+      "latency_ms": 3579,
+      "input_tokens": 6207,
+      "output_tokens": 81,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    },
+    {
+      "id": 25,
+      "category": "asks_clarifying_question",
+      "success": true,
+      "constraint_violations": 0,
+      "tool_calls": 1,
+      "latency_ms": 6144,
+      "input_tokens": 3989,
+      "output_tokens": 46,
+      "tools_used": [
+        "view_cart"
+      ],
+      "failure_class": null,
+      "failure_reason": null
+    }
+  ]
+}
