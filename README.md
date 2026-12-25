@@ -186,7 +186,29 @@ Re-run full LLM agent evaluation (against a live server with `GEMINI_API_KEY`):
 
 Full breakdown & genuine issue fixes: [docs/EVALUATION.md](docs/EVALUATION.md), [evaluation/latest_report.md](evaluation/latest_report.md).
 
-> **Pending Live Submission:** Push to a public GitHub repo, deploy Supabase PostgreSQL → Render backend (`/mcp`) → Vercel frontend, and verify `/api/eval/token` + `/mcp` in MCP Inspector on the public URL.
+> **Pending Live Submission:** Update `CORS_ORIGINS` and `MCP_SERVER_URL` on Render, verify public MCP Inspector connection, and rotate credentials if previously shown in screenshots.
+
+---
+
+## Live Deployment URLs
+
+- **GitHub Repository:** https://github.com/abhinavgupta08/twiggy-genie
+- **Frontend (Vercel):** https://twiggy-genie-gamma-rosy.vercel.app
+- **Backend API (Render):** https://twiggy-genie-nrop.onrender.com
+- **Remote MCP Endpoint (Streamable HTTP):** `https://twiggy-genie-nrop.onrender.com/mcp`
+- **Health Check:** https://twiggy-genie-nrop.onrender.com/api/health
+- **Eval Token Contract:** `POST https://twiggy-genie-nrop.onrender.com/api/eval/token`
+
+### Live Verification Results (Tested Against Render + Supabase PostgreSQL)
+
+- `GET /api/health` → `200` (`database: "ok"`, `llm_configured: true`)
+- `POST /mcp` (unauthenticated) → `401`
+- `POST /api/eval/token` → `201`
+- `list_tools` → exact 8 tools (`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`)
+- `get_menu("R001")` → contains `D0001`
+- Allergen trap (`D0023` peanut) → blocked (`is_error=True`)
+- Closed restaurant (`R013`) → blocked (`is_error=True`)
+- Full flow (`add_to_cart` → `view_cart` → fake `place_order` blocked → `preview_order` → `place_order` → replay blocked → `track_order` → cross-user `track_order` blocked → `cancel_order`) → **passed**
 
 ---
 
