@@ -48,3 +48,16 @@ flowchart TD
 | `orders` / `order_items` / `order_status_history` | Placed orders and immutable lifecycle audit trail |
 | `conversation_sessions` | Multi-turn chat messages, explicit `AgentState`, pending confirmation metadata |
 | `evaluation_runs` | Persisted evaluation run summaries |
+
+## Key Engineering Trade-Offs
+
+| Decision | Chosen Approach | Trade-Off & Rationale |
+|---|---|---|
+| MCP transport mode | `stateless_http=True` at exact `/mcp` | Eliminates sticky-session failures across Render restarts and concurrent graders; small per-request overhead is negligible vs LLM latency. |
+| Confirmation security | Backend DB hashed single-use ID + `cart_version` + snapshot hash + row lock | Slightly more DB logic than prompt instructions, but guarantees deterministic safety even under prompt injection or replay attacks. |
+| Order status simulator | Persisted `placed_at` elapsed-time reconciliation + lightweight background loop | Avoids Redis/Celery operational complexity while surviving free-tier host sleeps and restarts without freezing orders. |
+| Auth tokens | DB-backed opaque tokens (HMAC-SHA256 hashed) | One DB lookup per request, but enables instant logout revocation and zero JWT secret-rotation headaches for `/api/eval/token`. |
+| Password hashing | Stdlib PBKDF2-SHA256 (310k iterations) | Slightly slower than Argon2 native C extensions, but zero wheel compilation issues on Windows or slim Linux containers. |
+| PostgreSQL row locking | `SELECT ... FROM carts ... FOR UPDATE` without `joinedload` | Prevents PostgreSQL's `FOR UPDATE cannot be applied to the nullable side of an outer join` error while keeping atomic concurrency safety. |
+| Frontend tool trace UX | Hidden by default behind a **"Show details"** toggle | Everyday users get a clean food-app chat without JSON clutter; evaluators can reveal full MCP traces in one click. |
+| Payment selector | Simulated (`COD` / `UPI_DEMO` / `CARD_DEMO`) in web UI only | Adds realistic checkout polish without collecting real payment details or breaking the grader's `/mcp` `place_order(confirmation_id)` contract. |

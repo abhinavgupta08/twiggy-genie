@@ -212,6 +212,32 @@ Full breakdown & genuine issue fixes: [docs/EVALUATION.md](docs/EVALUATION.md), 
 
 ---
 
+## Feature Status
+
+| Area | Status | Notes |
+|---|---|---|
+| M1 Auth, profile, multiple addresses, isolation | ✅ Done | Signup/login/logout, `POST /api/eval/token`, multi-address CRUD |
+| M2 Commerce API, ETA, closed rules, lifecycle | ✅ Done | Haversine ETA, `R013` closed rejection, persisted-timestamp simulator |
+| M3 Remote MCP Server (`/mcp`, 8 exact tools) | ✅ Done | Official `mcp 1.30.0`, stateless Streamable HTTP, Bearer auth, live on Render |
+| M4 Genie Agent (multi-turn, chat history, confirm) | ✅ Done | Uses real MCP client, non-destructive multi-chat history, explicit approval |
+| M5 Code-level guardrails & injection defense | ✅ Done | Diet, fail-closed allergens, `> ₹2,000` check, `8/8` official injections flagged |
+| M6 Reproducible eval script + results | ✅ Done | `25/25` (`100%`, `0` violations) on official `datasets/official/intents.json` |
+| G1 Streaming + optional tool-call trace | ✅ Done | Hidden behind subtle "Show details" toggle for clean UX |
+| G2 Preference memory from past orders | ✅ Done | Stores preferred cuisines & restaurants per user |
+| G3 Live order tracking (SSE) | ✅ Done | Updates Live Order Tracker card via `/api/orders/{id}/stream` |
+| Extra polish | ✅ Done | Clean Markdown bubbles, Order History modal, Profile editor, simulated payment selector (`COD`/`UPI`/`Card`) |
+| Bonus (voice, Hinglish, group orders, weather) | ⏳ Not built | Intentionally deferred to focus on mandatory reliability & security |
+
+---
+
+## AI Usage Log
+
+- **Development Assistant:** Built with Google Antigravity (`Gemini Helium`) for phased scaffolding, FastAPI/SQLAlchemy/MCP SDK integration, React UI components, test authoring, and documentation — reviewed, tested locally, and verified live against Supabase + Render + Vercel.
+- **Runtime Model:** `gemini-3.5-flash-lite` via the official `google-genai` SDK behind a modular `LLMProvider` interface (`backend/app/agent/llm_provider.py`).
+- **Key human/engineering catches resolved during verification:** `gemini-2.5-flash` 404 → `gemini-3.5-flash-lite`, Gemini 3.x `thought_signature` preservation, `429` exponential backoff + `ExceptionGroup` unwrapping, PostgreSQL `FOR UPDATE` on `LEFT OUTER JOIN` fix (`4bde382`), Starlette `/mcp` 307 redirect fix, and official dataset schema & `8/8` prompt-injection alignment.
+
+---
+
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — System design, data model, ETA & simulator design
