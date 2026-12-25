@@ -316,14 +316,16 @@ def get_menu(
 # 3 & 4. Cart Operations
 # ---------------------------------------------------------------------------
 def _get_or_create_cart(db: Session, user_id: str, *, for_update: bool = False) -> Cart:
-    stmt = (
-        select(Cart)
-        .options(joinedload(Cart.items).joinedload(CartItem.dish))
-        .where(Cart.user_id == user_id)
-    )
     if for_update and _supports_for_update(db):
-        stmt = stmt.with_for_update()
-    cart = db.scalars(stmt).unique().first()
+        # Lock ONLY the `carts` row — PostgreSQL forbids FOR UPDATE on the nullable side of a LEFT OUTER JOIN.
+        cart = db.scalars(select(Cart).where(Cart.user_id == user_id).with_for_update()).first()
+    else:
+        stmt = (
+            select(Cart)
+            .options(joinedload(Cart.items).joinedload(CartItem.dish))
+            .where(Cart.user_id == user_id)
+        )
+        cart = db.scalars(stmt).unique().first()
     if cart is None:
         cart = Cart(user_id=user_id, restaurant_id=None, version=1)
         db.add(cart)
@@ -685,14 +687,18 @@ def place_order(
             code="CONFIRMATION_EXPIRED",
         )
 
-    cart_stmt = (
-        select(Cart)
-        .options(joinedload(Cart.items).joinedload(CartItem.dish))
-        .where(Cart.id == record.cart_id, Cart.user_id == user.id)
-    )
     if _supports_for_update(db):
-        cart_stmt = cart_stmt.with_for_update()
-    cart = db.scalars(cart_stmt).unique().first()
+        # Lock ONLY the `carts` row — avoid FOR UPDATE with LEFT OUTER JOIN on PostgreSQL.
+        cart = db.scalars(
+            select(Cart).where(Cart.id == record.cart_id, Cart.user_id == user.id).with_for_update()
+        ).first()
+    else:
+        cart_stmt = (
+            select(Cart)
+            .options(joinedload(Cart.items).joinedload(CartItem.dish))
+            .where(Cart.id == record.cart_id, Cart.user_id == user.id)
+        )
+        cart = db.scalars(cart_stmt).unique().first()
     if not cart or cart.version != record.cart_version:
         raise ConfirmationError(
             "Your cart was modified after preview_order. Please preview again for a fresh confirmation_id.",
